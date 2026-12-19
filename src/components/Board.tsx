@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
-import { useLongPress } from '../arcade';
+import { useDental, useLongPress } from '../arcade';
 import type { Clues } from '../logic/clues';
 import { strokeMarks, type Mark, type Tool } from '../logic/play';
 import styles from '../NonogramGame.module.css';
@@ -43,6 +43,7 @@ function between(from: number, to: number, axis: 'row' | 'col', n: number): numb
  */
 export function Board(props: BoardProps) {
   const { size: n, clues, marks, wrong, tool, selected, interactive, focusTick, label, describe, rowLabel, colLabel, onSelect, onStroke } = props;
+  const [dental] = useDental();
   const ref = useRef<HTMLDivElement>(null);
   const dragRef = useRef<Drag | null>(null);
   const [drag, setDrag] = useState<Drag | null>(null);
@@ -119,6 +120,7 @@ export function Board(props: BoardProps) {
       ref={ref}
       className={styles.board}
       style={style}
+      data-dental={dental ? 'on' : undefined}
       role="grid"
       aria-label={label}
       aria-rowcount={n}

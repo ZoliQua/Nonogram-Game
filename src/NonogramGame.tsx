@@ -11,6 +11,7 @@ import {
   isKey,
   KeyHelp,
   readJSON,
+  RulesButton,
   SaveBadge,
   shouldIgnoreKey,
   StatPanel,
@@ -39,6 +40,7 @@ import { hasProgress, initPlay, playReducer, wrongCells, type Tool } from './log
 import { HINT_PENALTY, MAX_SCORE, MISTAKE_PENALTY, nonogramScore } from './logic/scoring';
 import { fromSession, isNonogramSession, SESSION_SCHEMA, toSession, type NonogramSession } from './logic/session';
 import { markSolved, readSolved } from './logic/solved';
+import { useRulesSections } from './rules';
 import styles from './NonogramGame.module.css';
 import { findPicture, picturesFor, solutionOf } from './pictures/sets';
 import type { Picture } from './pictures/types';
@@ -80,6 +82,7 @@ export function NonogramGame(props: ArcadeGameProps = {}) {
   const [lang] = useLang();
   const [dental] = useDental();
   const num = useCallback((n: number) => formatNumber(n, lang), [lang]);
+  const rulesSections = useRulesSections();
 
   const restoredEnv = useRestoredSession<NonogramSession>(GAME, SESSION_SCHEMA, isNonogramSession);
   // A solved picture is never resumed: it has already been recorded.
@@ -227,6 +230,11 @@ export function NonogramGame(props: ArcadeGameProps = {}) {
     setPending(null);
     setFinished(true);
     setShowResult(true);
+  }, []);
+
+  // Opening the rules pauses a live picture; closing them leaves it paused.
+  const onRulesOpen = useCallback((open: boolean) => {
+    if (open) setPhase((p) => (p === 'live' ? 'paused' : p));
   }, []);
 
   const discardSave = useCallback(() => {
@@ -525,6 +533,7 @@ export function NonogramGame(props: ArcadeGameProps = {}) {
               </button>
             </div>
             <div className={styles.tools}>
+              <RulesButton sections={rulesSections} gameId={GAME} onOpenChange={onRulesOpen} hotkey={false} />
               <FinishButton score={score} visible={inProgress} onFinish={finishEarly} onOpenChange={setFinishOpen} />
               <FullscreenButton immersive={immersive} />
             </div>

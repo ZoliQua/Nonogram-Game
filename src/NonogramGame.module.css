@@ -226,6 +226,44 @@
   text-shadow: 0 0 2px #d33, 0 0 2px #d33;
 }
 
+/* Demo: the line being solved has a bold, underlined clue; new cells get an inner outline (shape, not colour). */
+[data-line='active'] .clueNum {
+  font-weight: 900;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.cell[data-fresh='true'] {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+/* ── Dental mode: a clinic-blue board, filled cells as tooth-coloured blocks ──
+   A fill is a rounded block with a dark outline, a cross stays a ✕ glyph: the two differ by shape, not by colour.
+   The palette is defined on the board so the clue numbers keep full ink and the page theme cannot wash it out. */
+.board[data-dental='on'] {
+  --line: #8fc3ca;
+  --thick: #1f6f7d;
+  --text: #12343b;
+  --text-dim: #4d7a82;
+  --panel: #f6fbfb;
+  --ink: #12343b;
+  background: #eaf6f7;
+  border-radius: 10px;
+  padding: 2px;
+}
+
+.board[data-dental='on'] .fill {
+  inset: 2px;
+  border: 2px solid #1f6f7d;
+  border-radius: 38% 38% 46% 46%;
+  background: linear-gradient(180deg, #fffdf4 0%, #f1e8cb 100%);
+  box-shadow: inset 0 -3px 0 rgba(31, 111, 125, 0.18);
+}
+
+.board[data-dental='on'] .cross {
+  color: #4d7a82;
+}
+
 /* ── Picker ─────────────────────────────────────────────────── */
 .picker {
   display: grid;
