@@ -559,6 +559,7 @@ export function NonogramGame(props: ArcadeGameProps = {}) {
                 [t('touchTap'), t('touchTapAction')],
                 [t('touchLong'), t('touchLongAction')],
                 [t('touchTool'), t('touchToolAction')],
+                [t('touchScroll'), t('touchScrollAction')],
                 [t('mouseRight'), t('mouseRightAction')],
               ]}
             />

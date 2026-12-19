@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyDental, applyLang } from './arcade';
@@ -84,5 +86,20 @@ describe('Nonogram touch controls', () => {
     const ev = new MouseEvent('contextmenu', { bubbles: true, cancelable: true });
     frame.querySelector('[data-cell="0"]')!.dispatchEvent(ev);
     expect(ev.defaultPrevented).toBe(true);
+  });
+});
+
+describe('Nonogram touch-action split', () => {
+  const css = readFileSync(resolve(__dirname, 'NonogramGame.module.css'), 'utf8');
+  const block = (sel: string) => new RegExp(`(?:^|\\n)${sel.replace('.', '\\.')}\\s*\\{([^}]*)\\}`).exec(css)?.[1] ?? '';
+
+  it('only the cells block panning; board, clues, corner and wrapper do not', () => {
+    expect(block('.cell')).toMatch(/touch-action:\s*none/);
+    for (const sel of ['.board', '.boardWrap', '.colClue', '.rowClue', '.corner']) expect(block(sel)).not.toMatch(/touch-action/);
+  });
+
+  it('the touch help tells the player to swipe on the clues to scroll', () => {
+    started(true);
+    expect(screen.getByText('Swipe on the clues')).toBeTruthy();
   });
 });

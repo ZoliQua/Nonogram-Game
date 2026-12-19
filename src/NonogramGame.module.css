@@ -87,7 +87,6 @@
   flex-direction: column;
   user-select: none;
   -webkit-user-select: none;
-  touch-action: none;
 }
 
 .row {
@@ -162,6 +161,8 @@
   display: grid;
   place-items: center;
   -webkit-tap-highlight-color: transparent;
+  /* Strokes happen on the cells only; clues, corner and wrapper keep normal panning. */
+  touch-action: none;
 }
 
 .cell:first-of-type {

@@ -58,6 +58,8 @@ const en = {
   touchLongAction: 'Cross instead',
   touchTool: 'Tool buttons',
   touchToolAction: 'Switch between fill and cross',
+  touchScroll: 'Swipe on the clues',
+  touchScrollAction: 'Scroll the page',
   mouseRight: 'Right click',
   mouseRightAction: 'Cross',
 };
