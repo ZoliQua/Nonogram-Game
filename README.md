@@ -137,7 +137,7 @@ score = round(base × clamp(par ÷ time, ¼, 1)) − 50 × mistakes − 100 × h
 | 15×15 | 1 500 | 8 min | 375 |
 | 20×20 | 3 000 | 15 min | 750 |
 
-Mistakes count only while *Check mistakes* is on. Finishing early scores 0. The arcade-wide score cap for Nonogram is 3 000 (a perfect 20×20).
+Mistakes count only while *Check mistakes* is on. Undo does not give penalties back: a mistake or a hint stays charged, and filling a wrong cell again after an undo costs again. Finishing early scores 0. The arcade-wide score cap for Nonogram is 3 000 (a perfect 20×20).
 **Finish** ends the picture after an in-page confirm (outcome `finished`); the result card says *Finished early* and the save is dropped.
 
 The stat strip shows **Score**, **Best**, **Mistakes**, **Hints** and **Time**. Every finished picture is recorded by the kit under `arcade.stats.nonogram`; the best score of each solved picture is kept under `arcade.nonogram.solved`.

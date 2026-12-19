@@ -135,6 +135,7 @@ export function useRulesSections(): RulesSection[] {
           <li>{m('rulesUnique')}</li>
           <li>{m('rulesCheck', { mistake: num(MISTAKE_PENALTY) })}</li>
           <li>{m('rulesHints', { hint: num(HINT_PENALTY) })}</li>
+          <li>{m('rulesUndo')}</li>
         </ul>
       ),
     },

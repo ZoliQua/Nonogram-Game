@@ -137,7 +137,7 @@ pontszám = kerekít(alap × korlátoz(célidő ÷ idő, ¼, 1)) − 50 × hiba 
 | 15×15 | 1 500 | 8 perc | 375 |
 | 20×20 | 3 000 | 15 perc | 750 |
 
-A hibák csak bekapcsolt *Hibák ellenőrzése* mellett számítanak. Az idő előtti befejezés 0 pontot ér. A Nonogram arcade-szintű pontplafonja 3 000 (egy hibátlan 20×20).
+A hibák csak bekapcsolt *Hibák ellenőrzése* mellett számítanak. A visszavonás nem adja vissza a levont pontokat: a hiba és a segítség levonása megmarad, és ha visszavonás után újra rosszul töltesz ki egy mezőt, az újra pontba kerül. Az idő előtti befejezés 0 pontot ér. A Nonogram arcade-szintű pontplafonja 3 000 (egy hibátlan 20×20).
 A **Befejezés** az oldalon belüli megerősítés után lezárja a képet (`finished` kimenet); az eredménykártya *Idő előtt befejezve* feliratot mutat, a mentés törlődik.
 
 A statisztikasáv a **Pontszám**, a **Legjobb**, a **Hibák**, a **Segítségek** és az **Idő** értékét mutatja. Minden befejezett képet a készlet rögzít az `arcade.stats.nonogram` alatt; az egyes megfejtett képek legjobb pontszáma az `arcade.nonogram.solved` alatt van.

@@ -137,7 +137,7 @@ Punkte = runden(Basis × klemmen(Richtzeit ÷ Zeit, ¼, 1)) − 50 × Fehler −
 | 15×15 | 1 500 | 8 Min. | 375 |
 | 20×20 | 3 000 | 15 Min. | 750 |
 
-Fehler zählen nur bei aktiver *Fehler prüfen*. Vorzeitiges Beenden bringt 0 Punkte. Das arcade-weite Punktelimit für Nonogramm ist 3 000 (ein fehlerfreies 20×20).
+Fehler zählen nur bei aktiver *Fehler prüfen*. Rückgängig macht Abzüge nicht wieder gut: Ein Fehler oder Tipp bleibt abgezogen, und ein erneut falsch gefülltes Feld nach einem Rückgängig kostet wieder Punkte. Vorzeitiges Beenden bringt 0 Punkte. Das arcade-weite Punktelimit für Nonogramm ist 3 000 (ein fehlerfreies 20×20).
 **Beenden** schließt das Bild nach einer Rückfrage auf der Seite ab (Ergebnis `finished`); die Ergebniskarte zeigt *Vorzeitig beendet*, der Spielstand wird verworfen.
 
 Die Statistikleiste zeigt **Punkte**, **Bestwert**, **Fehler**, **Tipps** und **Zeit**. Jedes beendete Bild erfasst das Kit unter `arcade.stats.nonogram`; der Bestwert jedes gelösten Bildes liegt unter `arcade.nonogram.solved`.
