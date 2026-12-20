@@ -9,6 +9,9 @@ All notable changes to this project are documented here. The format follows
 ### Fixed
 - Landing-page demo: the board lays out in rows again (it showed a single column of clues), and its cells follow the
   size of the portal's 16 : 10 card, clues included.
+- Switching *Check mistakes* on mid-picture charges a mistake for every wrong filled cell already on the board, each time
+  it is switched on (it used to mark them for free).
+- Ctrl/Cmd+Z typed in an editable element is left to that element.
 
 ## [1.0.0] - 2026-12-19
 
