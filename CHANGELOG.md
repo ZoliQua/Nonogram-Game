@@ -6,6 +6,10 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- Landing-page demo: the board lays out in rows again (it showed a single column of clues), and its cells follow the
+  size of the portal's 16 : 10 card, clues included.
+
 ## [1.0.0] - 2026-12-19
 
 First release.
