@@ -247,9 +247,10 @@ export function NonogramGame(props: ArcadeGameProps = {}) {
     setPhase('idle');
   }, [load, picture, mistakeCheck]);
 
-  // Dental mode swaps the picker's set. A board nobody has marked yet follows it; one with progress keeps its picture.
+  // Dental mode swaps the picker's set. Only a fresh idle board follows it: a picture being played (or restarted
+  // with New game / Play again, even one of the other set resumed from a save) keeps its picture.
   useEffect(() => {
-    if (over || progress || phase === 'paused') return;
+    if (phase !== 'idle' || over || progress) return;
     const set = picturesFor(dental);
     if (set.some((p) => p.id === play.pictureId)) return;
     const next = set.find((p) => p.size === size) ?? set[0];

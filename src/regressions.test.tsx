@@ -1,8 +1,10 @@
-import { act, render } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyDental, applyLang } from './arcade';
 import { NonogramGame } from './NonogramGame';
-import { cell, down, enter, key, up } from './test/ui';
+import { DENTAL_PICTURES } from './pictures/dental';
+import { FILLED } from './test/fixture';
+import { cell, down, enter, key, tap, up } from './test/ui';
 
 beforeEach(() => {
   localStorage.clear();
@@ -16,6 +18,8 @@ afterEach(() => {
 });
 
 const press = (k: string) => act(() => key(k));
+const button = (name: string | RegExp) => screen.getByRole('button', { name });
+const picture = (c: HTMLElement) => c.querySelector('[data-picture]')!.getAttribute('data-picture');
 function start() {
   const view = render(<NonogramGame />);
   press(' ');
@@ -69,5 +73,32 @@ describe('keyboard focus on a cell', () => {
     expect(cell(container, 0).dataset.mark).toBe('1');
     press('ArrowRight');
     expect(cell(container, 1).dataset.selected).toBe('true');
+  });
+});
+
+describe('restart keeps the picture', () => {
+  it('New game on a resumed picture of the other set restarts that picture, not one of the current set', () => {
+    const first = start();
+    act(() => tap(cell(first.container, 12)));
+    act(() => void vi.advanceTimersByTime(2000));
+    first.unmount();
+    act(() => applyDental(true));
+    const { container } = render(<NonogramGame />);
+    expect(screen.getByRole('dialog', { name: 'Welcome back' })).toBeTruthy();
+    expect(picture(container)).toBe('heart');
+    act(() => void fireEvent.click(button('New game')));
+    expect(picture(container)).toBe('heart');
+    expect(cell(container, 12).dataset.mark).toBe('0');
+    // solved, Play again stays on it too
+    act(() => FILLED.forEach((i) => tap(cell(container, i))));
+    act(() => void vi.advanceTimersByTime(800));
+    act(() => void fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /^Play again/ })));
+    expect(picture(container)).toBe('heart');
+  });
+
+  it('a fresh idle board still follows a dental switch', () => {
+    const { container } = render(<NonogramGame />);
+    act(() => applyDental(true));
+    expect(picture(container)).toBe(DENTAL_PICTURES.find((p) => p.size === 10)!.id);
   });
 });
