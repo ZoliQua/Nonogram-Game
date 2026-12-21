@@ -58,6 +58,9 @@ export function Board(props: BoardProps) {
   // Width the row clues need, in cells: about 0.4 per digit plus a 0.2 gap per number.
   const rc = Math.max(...clues.rows.map((c) => c.reduce((w, v) => w + String(v).length * 0.4 + 0.2, 0)));
   const cc = Math.max(...clues.cols.map((c) => c.length));
+  // The widest row clue for the exact fit (.fitBoard): most digits and most gaps between numbers.
+  const rd = Math.max(...clues.rows.map((c) => c.reduce((d, v) => d + String(v).length, 0)));
+  const rg = Math.max(...clues.rows.map((c) => Math.max(0, c.length - 1)));
 
   useEffect(() => {
     if (focusTick > 0 && selected !== null) ref.current?.querySelector<HTMLElement>(`[data-cell="${selected}"]`)?.focus();
@@ -122,11 +125,11 @@ export function Board(props: BoardProps) {
   };
 
   const tabCell = selected ?? 0;
-  const style = { '--n': n, '--rc': rc, '--cc': cc } as CSSProperties;
+  const style = { '--n': n, '--rc': rc, '--cc': cc, '--rd': rd, '--rg': rg } as CSSProperties;
   return (
     <div
       ref={ref}
-      className={styles.board}
+      className={`${styles.board} ${styles.fitBoard}`}
       style={style}
       data-dental={dental ? 'on' : undefined}
       role="grid"
