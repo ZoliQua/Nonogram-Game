@@ -1,11 +1,14 @@
 .game {
   max-width: 1000px;
+  /* The layout follows the game's own width, not the viewport's (in the portal a sidebar takes part of it). */
+  container-type: inline-size;
 }
 
 .layout {
   display: grid;
-  /* The board column takes what the side panel leaves; the board is sized from it (container units). */
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+  /* The board column takes what the side panel leaves (at least what a 20 × 20 picture needs at 14 px cells);
+     the board is sized from it (container units). */
+  grid-template-columns: minmax(360px, 1fr) minmax(240px, 300px);
   gap: 18px;
   align-items: start;
   justify-content: center;
@@ -357,7 +360,8 @@
   background: var(--text);
 }
 
-@media (max-width: 760px) {
+/* Too narrow for the board column and the side panel side by side (360 + 18 + 240 px and some room): stack them. */
+@container (max-width: 640px) {
   .layout {
     grid-template-columns: minmax(0, 1fr);
   }
