@@ -6,12 +6,28 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-21
+
 ### Fixed
 - Landing-page demo: the board lays out in rows again (it showed a single column of clues), and its cells follow the
   size of the portal's 16 : 10 card, clues included.
 - Switching *Check mistakes* on mid-picture charges a mistake for every wrong filled cell already on the board, each time
   it is switched on (it used to mark them for free).
 - Ctrl/Cmd+Z typed in an editable element is left to that element.
+- A held left mouse button no longer turns a fill stroke into crosses after ~0.4 s: long press to cross is a touch and pen
+  gesture; the mouse uses the selected tool and right click crosses.
+- A stroke belongs to the pointer that started it: a second finger is ignored, so it can neither replace the stroke nor
+  commit it when it lifts.
+- Focusing a cell with Tab selects it, so Space fills it and the arrows move from it (they used to jump to the middle).
+- The board is sized from its own column (container units), and the side panel moves under the board when the game itself
+  is narrower than 640 px (in the portal the sidebar takes part of the window): 15×15 and 20×20 pictures no longer scroll
+  sideways beside the side panel (standalone about 761–990 px, in the portal up to about 1100 px), and a 20×20 picture with the widest clues fits a 375 px
+  phone at 14 px cells (the row-clue column is measured from its digits and gaps; the clue numbers go down to 8 px there).
+- New game / Play again on a resumed picture of the other set (dental or normal) restarts that picture; only a fresh idle
+  board follows a dental-mode switch.
+- The overlay shortcuts (Start and Play again with Space, the confirm card with Enter) work after a mouse click on a
+  setup button or a picture: the card takes the key instead of the clicked control. A control reached with the keyboard,
+  or one inside the card, still answers the key itself.
 
 ## [1.0.0] - 2026-12-19
 
