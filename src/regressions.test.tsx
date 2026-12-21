@@ -26,6 +26,16 @@ function start() {
   return view;
 }
 
+/** A mouse press focuses the button (the browser focuses on pointer down). */
+const mouseFocus = (el: HTMLElement) =>
+  act(() => {
+    fireEvent.pointerDown(el, { pointerId: 1, pointerType: 'mouse', button: 0 });
+    el.focus();
+    fireEvent.pointerUp(el, { pointerId: 1, pointerType: 'mouse', button: 0 });
+  });
+/** The key pressed while `el` has focus (the event targets it and bubbles to window). */
+const keyOn = (el: Element, k: string) => act(() => void fireEvent.keyDown(el, { key: k }));
+
 describe('mouse long press', () => {
   it('holding the left mouse button keeps the fill tool for the whole stroke', () => {
     const { container } = start();
@@ -100,5 +110,60 @@ describe('restart keeps the picture', () => {
     const { container } = render(<NonogramGame />);
     act(() => applyDental(true));
     expect(picture(container)).toBe(DENTAL_PICTURES.find((p) => p.size === 10)!.id);
+  });
+});
+
+describe('overlay shortcuts after a mouse click', () => {
+  it('Space on the start card starts even when a setup button has focus from a click', () => {
+    render(<NonogramGame />);
+    const check = button('Check mistakes');
+    mouseFocus(check);
+    keyOn(check, ' ');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(check.getAttribute('aria-pressed')).toBe('false');
+    expect(document.activeElement).not.toBe(check);
+  });
+
+  it('a setup button reached with the keyboard keeps Space', () => {
+    render(<NonogramGame />);
+    const check = button('Check mistakes');
+    act(() => check.focus());
+    keyOn(check, ' ');
+    expect(screen.getByRole('dialog', { name: 'Nonogram' })).toBeTruthy();
+  });
+
+  it('Space on the result card plays again after a click on a setup button', () => {
+    const { container } = start();
+    act(() => FILLED.forEach((i) => tap(cell(container, i))));
+    act(() => void vi.advanceTimersByTime(800));
+    expect(screen.getByRole('dialog', { name: /solved/i })).toBeTruthy();
+    const check = button('Check mistakes');
+    mouseFocus(check);
+    keyOn(check, ' ');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(cell(container, FILLED[0]).dataset.mark).toBe('0');
+  });
+
+  it('Enter on the confirm card confirms after a click on a picture', () => {
+    const { container } = start();
+    act(() => tap(cell(container, 12)));
+    const house = button(/^House/);
+    mouseFocus(house);
+    act(() => void fireEvent.click(house));
+    expect(screen.getByRole('dialog', { name: 'Start another picture?' })).toBeTruthy();
+    keyOn(house, 'Enter');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(picture(container)).toBe('house');
+  });
+
+  it('a button inside the card keeps its own key', () => {
+    const { container } = start();
+    act(() => tap(cell(container, 12)));
+    act(() => void fireEvent.click(button(/^House/)));
+    const cancel = button(/^Cancel/);
+    mouseFocus(cancel);
+    keyOn(cancel, 'Enter');
+    // the focused Cancel answers Enter itself (natively); the game does not confirm on top of it
+    expect(screen.getByRole('dialog', { name: 'Start another picture?' })).toBeTruthy();
   });
 });
