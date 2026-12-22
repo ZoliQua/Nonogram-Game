@@ -20,10 +20,13 @@ if (typeof window.PointerEvent === 'undefined') {
   class PointerEventPolyfill extends MouseEvent {
     pointerId: number;
     pointerType: string;
-    constructor(type: string, init: MouseEventInit & { pointerId?: number; pointerType?: string } = {}) {
+    isPrimary: boolean;
+    constructor(type: string, init: MouseEventInit & { pointerId?: number; pointerType?: string; isPrimary?: boolean } = {}) {
       super(type, init);
       this.pointerId = init.pointerId ?? 0;
       this.pointerType = init.pointerType ?? 'mouse';
+      // A mouse is always the primary pointer; tests mark extra fingers with isPrimary: false.
+      this.isPrimary = init.isPrimary ?? true;
     }
   }
   Object.defineProperty(window, 'PointerEvent', { configurable: true, value: PointerEventPolyfill });
