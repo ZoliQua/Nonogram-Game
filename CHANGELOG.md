@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-22
+
+### Fixed
+- A button that already had keyboard focus and is then clicked counts as clicked: the card takes Space / Enter.
+- Layout: the board and the side panel stand side by side only once the board can have its full size (the game is at
+  least 900 px wide); below that they stack, so the cells no longer shrink as the window widens (portal 700 – 1180 px).
+- The picture picker has no scroll box of its own: the 20 × 20 group is no longer hidden below a fold without a
+  scrollbar.
+- A lost pointerup no longer freezes the board: a new primary press drops the stale stroke (uncommitted) and starts its
+  own. A second finger during a live stroke is still ignored.
+
 ## [1.0.1] - 2026-12-21
 
 ### Fixed
